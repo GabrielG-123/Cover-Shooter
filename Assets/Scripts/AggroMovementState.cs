@@ -14,12 +14,13 @@ public class AggroMovementState : State
 
     public override State RunCurrentState()
     {
-        AggroMovement();
+       // AggroMovement();
 
         Debug.Log("Status of isAggro is:" + isAggro);
 
-        if (!isAggro && manager.coverScript.CheckCoverConditions()) {
+        if (manager.coverScript.CheckCoverConditions() && !isAggro) {
 
+            Debug.Log("We are in cover and not aggro, so we should be moving to cover");
             return manager.attackState.movingToCover;
 
         }

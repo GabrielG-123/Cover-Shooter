@@ -19,6 +19,7 @@ public class AimingState : State
     public override void OnEnter(){
       
         Debug.Log("Entered the aiming state");
+
         manager.animator.SetLayerWeight(1, 1f);
     
      
@@ -50,9 +51,9 @@ public override State RunCurrentState()
 
 
 
-        if (Vector3.Distance(manager.agent.transform.position, manager.player.transform.position) <= 30.0f)
+        if (Vector3.Distance(manager.agent.transform.position, manager.player.transform.position) <= 30.0f) 
         {
-
+            Debug.Log("Transitioning to shooting");
             return manager.attackState.shootingState;
 
         }

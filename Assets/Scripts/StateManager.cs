@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor.UI;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Animations.Rigging;
@@ -42,7 +41,7 @@ public class StateManager : MonoBehaviour
 
 
 
-
+ //  public  AggroMovementState aggroState;
 
     public Transform testCover;
 
@@ -154,10 +153,15 @@ public class StateManager : MonoBehaviour
     {
         RunStateMachine();
 
-       // enteringCover = coverScript.enteringCover;
 
-        remainingDistance = agent.remainingDistance;
+        // enteringCover = coverScript.enteringCover;
 
+        //remainingDistance = agent.remainingDistance;
+
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+        {
+            remainingDistance = agent.remainingDistance;
+        }
 
         //always updating the direction vector between enemy and player
         //simultaneously updating the proper rotation for when enemy needs to turn to player
@@ -263,7 +267,7 @@ public class StateManager : MonoBehaviour
         inLOS = currentState.visionCone();
         currentState.proximityAlert();
 
-        Debug.Log("The current state running is: " + currentState);
+        //Debug.Log("The current state running is: " + currentState);
     }
 
 

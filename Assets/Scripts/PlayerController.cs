@@ -124,7 +124,7 @@ public class PlayerController : MonoBehaviour
         forwardTransform.y = 0f;
         horizontalTransform.y = 0f;
 
-        crosshair.SetActive(false);
+       // crosshair.SetActive(false);
         weaponCam.enabled = false;
 
     }

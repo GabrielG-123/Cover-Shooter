@@ -34,21 +34,21 @@ public class ShootingState : State
             manager.animator.SetBool("isShooting", true);
         }
         manager.agent.speed = 2.5f;
+
+        manager.RigLayers[0].active = true;
+        manager.myGun.leftHandIK.weight = 1f;
+        manager.myGun.gunAimConstraint.weight = manager.myGun.initialgunAimWeight;
+
+
+        manager.myGun.RightShoulderAimConstraint.weight = manager.myGun.initialRightShoulderWeight;
+        var sourcesEnd = manager.myGun.spineAim.data.sourceObjects;
+        sourcesEnd.SetWeight(0, 1);
+        manager.myGun.spineAim.data.sourceObjects = sourcesEnd;
         //manager.firing = true;
 
 
-        if (!manager.coverScript.inCover)
-        {
-            manager.RigLayers[0].active = true;
-            manager.myGun.leftHandIK.weight = 1f;
-            manager.myGun.gunAimConstraint.weight = manager.myGun.initialgunAimWeight;
-            Debug.Log("Changing weights");
 
-            manager.myGun.RightShoulderAimConstraint.weight = manager.myGun.initialRightShoulderWeight;
-            var sourcesEnd = manager.myGun.spineAim.data.sourceObjects;
-            sourcesEnd.SetWeight(0, 1);
-            manager.myGun.spineAim.data.sourceObjects = sourcesEnd;
-        }
+
     }
 
 
@@ -142,8 +142,22 @@ public class ShootingState : State
 
     public override State RunCurrentState()
     {
+        Debug.Log("In the shooting state now");
 
 
+        //if (manager.animator.GetBool("isPeeking") || !manager.coverScript.inCover)
+        //{
+        //    Debug.Log("Changing weights");
+        //    manager.RigLayers[0].active = true;
+        //    manager.myGun.leftHandIK.weight = 1f;
+        //    manager.myGun.gunAimConstraint.weight = manager.myGun.initialgunAimWeight;
+            
+
+        //    manager.myGun.RightShoulderAimConstraint.weight = manager.myGun.initialRightShoulderWeight;
+        //    var sourcesEnd = manager.myGun.spineAim.data.sourceObjects;
+        //    sourcesEnd.SetWeight(0, 1);
+        //    manager.myGun.spineAim.data.sourceObjects = sourcesEnd;
+        //}
 
 
 
@@ -282,9 +296,10 @@ public class ShootingState : State
         if (manager.myGun.ammoInClip == 0 && manager.myGun.ammoReserve != 0)
         {
 
-
+            Debug.Log("Agent should reload here");
 
             manager.myGun.reload(1);
+            
             return manager.attackState.reloadingState;
 
 
@@ -299,7 +314,7 @@ public class ShootingState : State
         manager.animator.SetBool("isAiming", false);
         manager.animator.SetBool("strafing", false);
         manager.animator.SetBool("isShooting", false);
-      manager.RigLayers[0].active = false;
+     // manager.RigLayers[0].active = false;
     
     }
 }

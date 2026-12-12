@@ -76,6 +76,7 @@ public class CoverScript : MonoBehaviour
 
     private void OnDrawGizmos()
     {
+        Gizmos.color = Color.yellow;
         Gizmos.DrawSphere(navHit.position, 0.5f);
     }
 
@@ -150,19 +151,25 @@ public class CoverScript : MonoBehaviour
 
     public Vector3 FindCoverSpace()
     {
+        int occupierCount = Physics.OverlapSphereNonAlloc(navHit.position, 0.5f, occupiers, searchLayer);
         // Do not constantly search for new space if the agent is already comfortably in cover
         if (!foundCover || closestCover == null || inCover || !hasStartedMoving)
         {
+
             return navHit.position;
         }
 
         Debug.Log("Finding cover space for agent: " + manager.transform.name);
 
-        int occupierCount = Physics.OverlapSphereNonAlloc(navHit.position, 0.5f, occupiers, searchLayer);
+        
+        Debug.Log("Navhit.position is at: " + navHit.position);
+        Debug.Log("The number of occupiers is: " + occupierCount);
         findNewSpace = false;
-
+        
         for (int i = 0; i < occupierCount; i++)
         {
+            Debug.Log("There is an occupier");
+
             if (occupiers[i] != hitboxCollider && occupiers[i].CompareTag("Enemy"))
             {
                 findNewSpace = true;
@@ -269,7 +276,7 @@ public class CoverScript : MonoBehaviour
         manager.animator.SetBool("strafing", true);
 
         // Increased search radius to 100.0f to guarantee the agent finds the next closest cover
-        Collider[] hitColliders = Physics.OverlapSphere(manager.transform.position, 10.0f);
+        Collider[] hitColliders = Physics.OverlapSphere(manager.transform.position, 15.0f);
 
 
         foreach (var hitCollider in hitColliders)
@@ -360,10 +367,10 @@ public class CoverScript : MonoBehaviour
             coverOccupation.coverOccupiers += 1;
         }
 
-        if (manager.myGun.ammoInClip <= (manager.myGun.ammoInClipMax * 0.2f))
-        {
-            manager.myGun.reload(1);
-        }
+        //if (manager.myGun.ammoInClip <= (manager.myGun.ammoInClipMax * 0.2f))
+        //{
+        //    manager.myGun.reload(1);
+        //}
 
         foundCover = false;
         Debug.Log("yes, here");
@@ -375,15 +382,15 @@ public class CoverScript : MonoBehaviour
         Sequence coverSequence = DOTween.Sequence();
         coverSequence.Append(manager.agent.transform.DOMove(navHit.position, 0.5f));
         coverSequence.Append(manager.agent.transform.DORotateQuaternion(coverRotation, 0.5f));
-        coverSequence.OnComplete(() =>
+        coverSequence.OnKill(() =>
         {
             manager.agent.enabled = true;
         });
 
-        if (manager.animator.GetBool("isReloading"))
-        {
-            manager.animator.SetLayerWeight(1, 1f);
-        }
+        //if (manager.animator.GetBool("isReloading"))
+        //{
+        //    manager.animator.SetLayerWeight(1, 1f);
+        //}
         //else
         //{
         //    manager.animator.SetLayerWeight(1, 0f);
@@ -404,75 +411,12 @@ public class CoverScript : MonoBehaviour
         //}
     }
 
-    public void whileInCover() {
-
-        if (inCover)
-        {
-            if (playerAngle > 0f && (coverAngle <= -0.99f))
-            {
-                manager.animator.SetBool("shouldMirror", true);
-            }
-
-            else if (playerAngle < 0f && coverAngle >= 0.99f)
-            {
-                manager.animator.SetBool("shouldMirror", true);
-            }
-
-            else
-            {
-
-
-                manager.animator.SetBool("shouldMirror", false);
-
-            }
-
-
-            if (!manager.animator.GetBool("isPeeking") && !coverShooting) {
-
-                manager.animator.SetBool("isAiming", false);
-                manager.animator.SetBool("isShooting", false);
-                    
-            
-            }
-
-            if (!manager.animator.GetBool("isAiming") || !manager.animator.GetBool("isShooting"))
-            {
-                var sources = manager.myGun.spineAim.data.sourceObjects;
-                sources.SetWeight(0, 0.1f);
-                manager.myGun.spineAim.data.sourceObjects = sources;
-
-                manager.myGun.gunAimConstraint.weight = 0f;
-                manager.myGun.RightShoulderAimConstraint.weight = 0f;
-
-
-
-            }
-
-            else
-            {
-
-                Debug.Log("This should be happening right now");
-                //manager.RigLayers[0].active = true;
-                manager.myGun.leftHandIK.weight = 1f;
-                manager.myGun.gunAimConstraint.weight = manager.myGun.initialgunAimWeight;
-                Debug.Log("Changing weights");
-
-                manager.myGun.RightShoulderAimConstraint.weight = manager.myGun.initialRightShoulderWeight;
-                var sourcesEnd = manager.myGun.spineAim.data.sourceObjects;
-                sourcesEnd.SetWeight(0, 1);
-                manager.myGun.spineAim.data.sourceObjects = sourcesEnd;
-
-            }
-
-
-
-        }
-
-    }
+   
 
 
     public void ExitCover()
     {
+        
         isDefensive = false;
         Debug.Log("We are in this function");
 
@@ -617,7 +561,7 @@ public class CoverScript : MonoBehaviour
                     manager.animator.SetBool("isPeeking", true);
                     manager.animator.SetBool("isShooting", true);
                     manager.animator.SetLayerWeight(1, 1f);
-                    manager.RigLayers[0].active = true;
+                 //   manager.RigLayers[0].active = true;
                     coverPeek = true;
                     Debug.Log("Turning cover peek on");
 
@@ -634,11 +578,11 @@ public class CoverScript : MonoBehaviour
 
                 if (coverTimer >= Random.Range(1, 4))
                 {
-                    Debug.Log("We are doing this now");
+                    Debug.Log("We are doing this now currently");
                     manager.animator.SetBool("isPeeking", true);
                     manager.animator.SetBool("isShooting", true);
                     manager.animator.SetLayerWeight(1, 1f);
-                    manager.RigLayers[0].active = true;
+                  //  manager.RigLayers[0].active = true;
                     coverPeek = true;
                 }
 

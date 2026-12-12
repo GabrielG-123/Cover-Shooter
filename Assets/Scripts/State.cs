@@ -2,6 +2,7 @@ using System.Runtime.CompilerServices;
 using Unity.Cinemachine;
 using UnityEngine;
 
+
 public abstract class State
 {
     protected Animator Animator;

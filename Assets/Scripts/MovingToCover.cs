@@ -13,9 +13,9 @@ public class MovingToCover : State
 
         MoveToCover();
 
-       coverDestination = manager.coverScript.FindCoverSpace();
+       
         
-
+        manager.agent.destination = manager.coverScript.FindCoverSpace();
         if (manager.coverScript.findNewSpace) { 
         
               
@@ -31,6 +31,12 @@ public class MovingToCover : State
 
 
         
+        
+        }
+
+        if (manager.coverScript.closestCover == null) {
+
+            return manager.attackState.aggroMovementState;
         
         }
 
@@ -67,12 +73,12 @@ public class MovingToCover : State
 
         
 
-        coverDestination = manager.coverScript.FindCover();
-        manager.agent.destination = coverDestination;
+        manager.agent.destination = manager.coverScript.FindCover();
+       
 
 
 
-      //  Debug.Log("In the OnEnter");
+       Debug.Log("Entering MovingToCover state ");
 
 
        

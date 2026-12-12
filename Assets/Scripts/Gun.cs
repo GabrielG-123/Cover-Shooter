@@ -398,12 +398,15 @@ public class Gun : MonoBehaviour
         isReloading = true;
 
         animator.SetBool("isReloading", isReloading);
-
+        
+        Debug.Log("Reloading animation is playing");
         leftHandIK.weight = 0f;
+        Debug.Log("The weight of the leftHandIK is:" + leftHandIK.weight);
         gunAimConstraint.weight = 0f;
         RightShoulderAimConstraint.weight = 0f;
         sources.SetWeight(0, 0.1f);
         spineAim.data.sourceObjects = sources;
+        
 
 
 
@@ -411,15 +414,15 @@ public class Gun : MonoBehaviour
         yield return new WaitUntil(() => animator.GetCurrentAnimatorStateInfo(layerIndex).IsName("Reload"));
         float animationLength = animator.GetCurrentAnimatorStateInfo(layerIndex).length;
         yield return new WaitForSeconds(animationLength - 0.25f);
-       
-       // leftHandIK.weight = 1f;
-       //gunAimConstraint.weight = initialgunAimWeight;
+
+        leftHandIK.weight = 1f;
+        gunAimConstraint.weight = initialgunAimWeight;
         Debug.Log("Changing weights");
 
-       // RightShoulderAimConstraint.weight = initialRightShoulderWeight;
-       // var sourcesEnd = spineAim.data.sourceObjects;
-      //  sourcesEnd.SetWeight(0, 1);
-       // spineAim.data.sourceObjects = sourcesEnd;
+        RightShoulderAimConstraint.weight = initialRightShoulderWeight;
+        var sourcesEnd = spineAim.data.sourceObjects;
+        sourcesEnd.SetWeight(0, 1);
+        spineAim.data.sourceObjects = sourcesEnd;
 
 
 
