@@ -661,7 +661,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 109737941}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.030317517, y: 0.7887527, z: -0.03902759, w: 0.6127209}
+  m_LocalRotation: {x: 0.031671472, y: 0.7667132, z: -0.03793705, w: 0.6400849}
   m_LocalPosition: {x: -7.5599213, y: 2.2381392, z: -5.836184}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1485,7 +1485,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.030317515, y: 0.7887527, z: -0.03902759, w: 0.6127209}
+  m_LocalRotation: {x: 0.031671464, y: 0.76671326, z: -0.037937053, w: 0.6400848}
   m_LocalPosition: {x: -7.5599213, y: 2.2381392, z: -5.836184}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -6935,7 +6935,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MouseRotation: {x: 0, y: 0}
   LookRotation: {x: 0, y: 0, z: 0}
-  LookSpeed: 1.98
+  LookSpeed: 0.54
   aimTarget: {fileID: 0}
   freeLookCam: {fileID: 109737946}
   freelookEuler: {x: 0, y: 0, z: 0}
@@ -8914,7 +8914,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6279134089496186487, guid: 823d7c47ff7c9b245bddf04467029453, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6622489998619854039, guid: 823d7c47ff7c9b245bddf04467029453, type: 3}
       propertyPath: m_StaticEditorFlags

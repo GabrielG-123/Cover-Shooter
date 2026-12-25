@@ -124,25 +124,28 @@ public class CameraRotation : MonoBehaviour
             //    return;
             //}
 
-            var scaledRotateSpeed = LookSpeed * Time.deltaTime;
+           
 
-            LookRotation.y += MouseRotate.x * scaledRotateSpeed;
-            // Debug.Log("LookRotationX right before it changes: " + LookRotation.x);
+            LookRotation.y += MouseRotate.x * LookSpeed;
+
+            
+            
             if (animator.GetBool("isFiring"))
             {
-              //  Debug.Log(animator.GetBool("isFiring"));
-               LookRotation.x = Mathf.Clamp(LookRotation.x - (MouseRotate.y + recoil.upRecoilWeaponOffset) * scaledRotateSpeed, -90, 90);
-               // Debug.Log("IsFiring");
+                //  //  Debug.Log(animator.GetBool("isFiring"));
+                LookRotation.x -= recoil.upRecoilWeaponOffset * Time.deltaTime;
+            //   // Debug.Log("IsFiring");
 
 
             }
-            else
-                LookRotation.x = Mathf.Clamp(LookRotation.x - MouseRotate.y * scaledRotateSpeed, -45, 45);
-              //  Debug.Log(animator.GetBool("isFiring"));
+            //else
 
+            //  Debug.Log(animator.GetBool("isFiring"));
 
-            // Debug.Log("Value of LookRotationx after snapping: " + LookRotation.x);
-           transform.localRotation = Quaternion.Euler(LookRotation.x, 0f, 0f);
+            LookRotation.x = Mathf.Clamp(LookRotation.x - MouseRotate.y * LookSpeed, -45, 45);  //subtract lookrotation.x by mouse y to invert the camera movement.
+                                                                                                //Clamp it between -45 and 45 degrees to limit the vertical rotation.
+                                                                                               
+            transform.localRotation = Quaternion.Euler(LookRotation.x, 0f, 0f);
             transform.parent.rotation = Quaternion.Euler(0f, LookRotation.y, 0f);
 
           
