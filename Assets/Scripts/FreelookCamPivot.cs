@@ -26,7 +26,7 @@ public class FreelookCamPivot : MonoBehaviour
 
 
         }
-        else transform.localPosition = initialPosition;
+        //else transform.localPosition = initialPosition;
 
     }
 }

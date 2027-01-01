@@ -538,10 +538,11 @@ public class CoverScript : MonoBehaviour
                 {
                     Debug.Log("No, I am hitting: " + localHit.collider.name);
                     coverShooting = false;
-                    manager.RigLayers[0].active = true;
+                   manager.RigLayers[0].active = true;
                     Debug.Log("This is happening");
                     manager.animator.SetLayerWeight(1, 1f);
                     manager.animator.SetBool("isShooting", true);
+
                 }
             }
         }
@@ -594,6 +595,8 @@ public class CoverScript : MonoBehaviour
 
                 if (backToCover >= Random.Range(3, 6))
                 {
+
+
                     manager.animator.SetBool("isPeeking", false);
                     manager.animator.SetBool("isShooting", false);
                     
@@ -616,7 +619,7 @@ public class CoverScript : MonoBehaviour
                 if (suppressionScript.suppressionAmount >= (suppressionScript.maxSuppression * 0.5f))
                 {
 
-                    if (backToCover >= Random.Range(1, 3))
+                    if (backToCover >= Random.Range(2, 4))
                     {
 
 

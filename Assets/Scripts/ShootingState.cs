@@ -227,11 +227,11 @@ public class ShootingState : State
 
 
             rotationTimer += Time.deltaTime;
-        if (!manager.coverScript.inCover)
-        {
-            manager.agent.transform.rotation = Quaternion.Slerp(manager.agent.transform.rotation, manager.targetRotation, rotationTimer / timeToTurn);
-        }
-
+       
+         manager.agent.transform.rotation = Quaternion.Slerp(manager.agent.transform.rotation, manager.targetRotation, 20 * Time.deltaTime);
+            //manager.agent.transform.rotation = Quaternion.RotateTowards(manager.agent.transform.rotation, manager.targetRotation, 20 * Time.deltaTime);
+        
+        
          
         if (manager.animator.GetBool("isShooting"))
         {

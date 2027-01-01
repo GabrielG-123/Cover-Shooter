@@ -53,7 +53,9 @@ public class PlayerController : MonoBehaviour
     private bool isFiring;
     private bool isShooting;
     private bool isReloading;
-    
+
+    public bool aimReleased;
+    public bool turnRigsOn;
 
     private string currentMap;
 
@@ -141,6 +143,8 @@ public class PlayerController : MonoBehaviour
         MoveXHash = Animator.StringToHash("MoveX");
         MoveZHash = Animator.StringToHash("MoveZ");
 
+      //  animator.SetLayerWeight(1, 1f);
+
 
         // animator.SetFloat("MoveX", 1.0f);
         //  animator.SetFloat("MoveZ", 0.5f);
@@ -182,7 +186,8 @@ public class PlayerController : MonoBehaviour
     {
 
         shiftPressed = value.isPressed;
-        Debug.Log("Shift pressed: " + shiftPressed);    
+        Debug.Log("Shift pressed: " + shiftPressed);
+        
         // animator.SetBool("isSprinting", true);
 
 
@@ -194,16 +199,17 @@ public class PlayerController : MonoBehaviour
     private void OnCover() {
         if (CheckForCover())
         {
+            animator.SetLayerWeight(1, 1f);
             animator.SetBool("ExitCover", false);
 
-           
-              //  coverHitPoint = coverHit.point;
-                oppositeNormal = -coverHit.normal;
-            
 
-            
-            
-            
+            //  coverHitPoint = coverHit.point;
+            oppositeNormal = -coverHit.normal;
+
+
+
+
+
 
 
 
@@ -218,10 +224,16 @@ public class PlayerController : MonoBehaviour
 
 
 
-            
 
 
 
+
+        }
+
+        else {
+
+            return;
+        
         }
 
        // coverHitPoint = Vector3.zero;
@@ -323,7 +335,8 @@ public class PlayerController : MonoBehaviour
 
     //            // crosshair.SetActive(false);
     //            animator.SetBool("isAiming", false);
-    //            camManager.BlendToCam(camManager.freelookCam);
+    //            camManager.BlendToCam(camManager.
+    //            Cam);
     //        }
 
     //        else if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -362,6 +375,8 @@ public class PlayerController : MonoBehaviour
 
         else
         {
+            Debug.Log("We are no longer pressing the right mouse button");
+            aimReleased = true;
             //  crosshair.SetActive(true);
             animator.SetBool("isAiming", false);
             camManager.BlendToCam(camManager.freelookCam);
@@ -922,8 +937,9 @@ public class PlayerController : MonoBehaviour
 
         if (isAiming)
         {
-
+           
             animator.SetLayerWeight(1, 1f);
+
 
            // if (isMoving)
            // {
@@ -962,7 +978,8 @@ public class PlayerController : MonoBehaviour
 
 
         }
-        else {
+        else
+        {
 
 
             animator.SetLayerWeight(1, 0f);
@@ -975,18 +992,47 @@ public class PlayerController : MonoBehaviour
 
 
             animator.SetLayerWeight(1, 1f);
+            
 
 
         }
-       // else
-           // animator.SetLayerWeight(1, 0);
-
-       // Debug.Log("Weight of Weapon layer: " + animator.GetLayerWeight(1));
-       // Debug.Log("Value of X: " + MoveDirection.x);
-       // Debug.Log("Value of Y:" + MoveDirection.y);
 
 
-       
+        if (animator.GetBool("isSprinting") == true)
+        {
+            animator.SetLayerWeight(1, 1);
+           
+            
+        }
+
+        if (animator.GetBool("inCover") && !animator.GetBool("isAiming"))
+        {
+
+
+            animator.SetLayerWeight(2, 1f);
+
+            if (animator.GetBool("isReloading")) { 
+            
+                    animator.SetLayerWeight(2, 0f);
+
+            }
+
+        }
+
+        else
+        {
+            animator.SetLayerWeight(2, 0f);
+
+        }
+        // else
+        // animator.SetLayerWeight(1, 0);
+
+        // Debug.Log("Weight of Weapon layer: " + animator.GetLayerWeight(1));
+        // Debug.Log("Value of X: " + MoveDirection.x);
+        // Debug.Log("Value of Y:" + MoveDirection.y);
+
+
+
 
 
 
@@ -1070,6 +1116,13 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
+
+        if (aimReleased) { 
+                Debug.Log("The value of aimReleased is: " + aimReleased);
+
+        }
+
         if (!isMoving) {
 
 

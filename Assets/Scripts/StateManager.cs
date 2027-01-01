@@ -154,6 +154,8 @@ public class StateManager : MonoBehaviour
         RunStateMachine();
 
 
+        Debug.Log("The state of updateRotation is:" + agent.updateRotation);
+
         // enteringCover = coverScript.enteringCover;
 
         //remainingDistance = agent.remainingDistance;
@@ -166,6 +168,8 @@ public class StateManager : MonoBehaviour
         //always updating the direction vector between enemy and player
         //simultaneously updating the proper rotation for when enemy needs to turn to player
         direction = player.transform.position - transform.position;
+        direction.y = 0; //ignore the y axis when calculating the direction vector to player because we don't want the enemy to tilt up or down when turning to face the player.
+                         //We only want the enemy to rotate on the y axis.
         targetRotation = Quaternion.LookRotation(direction);
         distanceFromPlayer = Vector3.Distance(transform.position, player.transform.position);
         Debug.Log("The name of the player is: " + player.name);

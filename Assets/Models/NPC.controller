@@ -123,12 +123,12 @@ AnimatorState:
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
-  m_Mirror: 1
+  m_Mirror: 0
   m_SpeedParameterActive: 0
-  m_MirrorParameterActive: 1
+  m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 58d7fca89cc41a94e8d55e2f268109da, type: 2}
+  m_Motion: {fileID: -203655887218126122, guid: 056f4e0b4d87d0b48b8bf7b7a6cd7469, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: shouldMirror
@@ -204,12 +204,12 @@ AnimatorState:
   m_Position: {x: 50, y: 50, z: 0}
   m_IKOnFeet: 0
   m_WriteDefaultValues: 1
-  m_Mirror: 0
+  m_Mirror: 1
   m_SpeedParameterActive: 0
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: -203655887218126122, guid: 2b1a6051f76f02843b144636485cc58e, type: 3}
+  m_Motion: {fileID: -203655887218126122, guid: ed1b94d5e2538054e8896fd3cd50c9b5, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
@@ -553,9 +553,6 @@ AnimatorStateTransition:
   m_PrefabAsset: {fileID: 0}
   m_Name: 
   m_Conditions:
-  - m_ConditionMode: 2
-    m_ConditionEvent: inCoverIdle
-    m_EventTreshold: 0
   - m_ConditionMode: 1
     m_ConditionEvent: isShooting
     m_EventTreshold: 0
@@ -1029,7 +1026,7 @@ AnimatorStateMachine:
     m_Position: {x: 140, y: 780, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2135486270786284694}
-    m_Position: {x: 880, y: 710, z: 0}
+    m_Position: {x: 920, y: 760, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3397069116345708102}
     m_Position: {x: 1270, y: 590, z: 0}

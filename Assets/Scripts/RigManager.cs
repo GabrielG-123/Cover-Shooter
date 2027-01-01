@@ -9,6 +9,8 @@ public class RigManager : MonoBehaviour
     public RigBuilder RigBuilder;
     public List<RigLayer> RigLayers;
 
+    [SerializeField] private PlayerController playerController;
+
     Animator animator;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -16,47 +18,36 @@ public class RigManager : MonoBehaviour
     {
         RigLayers = RigBuilder.layers;
        RigLayers[0].active = false;
-        RigLayers[1].active = false;
+       // RigLayers[1].active = false;
     }
 
     private void Awake()
     {
         animator = GetComponentInChildren<Animator>();
+        playerController = GetComponent<PlayerController>();
     }
 
     // Update is called once per frame
     void Update()
     {
+        bool isSprinting = animator.GetBool("isSprinting");
+        bool isAiming = animator.GetBool("isAiming");
 
-
-        if (animator.GetLayerWeight(1) == 1f)
+        if (isSprinting)
         {
-            if (!animator.GetBool("isReloading")){
-                RigLayers[1].active = true;
-                RigLayers[0].active = true;
-
-            }
-
-
-
+            Debug.Log("This should be activated");
+            RigLayers[1].active = true;
         }
-        //else if (animator.GetLayerWeight(1) == 1.0f && animator.GetBool("isAiming"))
-        //{
-
-        //    RigLayers[0].active = true;
-        //    RigLayers[1].active = true;
-
-
-        //}
-
+        else if (isAiming)
+        {
+            RigLayers[0].active = true;
+            RigLayers[1].active = true;
+        }
         else
         {
             RigLayers[0].active = false;
-            RigLayers[1].active = false;
-        
-        
+           // RigLayers[1].active = false;
         }
-        
     }
 
 
